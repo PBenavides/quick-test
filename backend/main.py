@@ -22,6 +22,15 @@ def hello(name: str = None):
     }
 
 
+@app.get("/api/time")
+def get_time():
+    now = datetime.now(timezone.utc)
+    return {
+        "time": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "formatted": now.strftime("%B %-d, %Y %-I:%M %p UTC"),
+    }
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
