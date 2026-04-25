@@ -27,7 +27,11 @@ def get_time():
     now = datetime.now(timezone.utc)
     return {
         "time": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "formatted": now.strftime("%B %-d, %Y %-I:%M %p UTC"),
+        "formatted": (
+            f"{now.strftime('%B')} {now.day}, {now.year} "
+            f"{now.hour % 12 or 12}:{now.strftime('%M')} "
+            f"{'AM' if now.hour < 12 else 'PM'} UTC"
+        ),
     }
 
 
