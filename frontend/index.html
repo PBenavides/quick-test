@@ -135,6 +135,62 @@
     }
 
     .error-text.visible { display: block; }
+
+    .divider {
+      border: none;
+      border-top: 1.5px solid #e2e8f0;
+      margin: 28px 0 24px;
+    }
+
+    .time-section {
+      text-align: left;
+    }
+
+    .time-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .time-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .refresh-btn {
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 6px;
+    }
+
+    .refresh-btn:hover { background: #e2e8f0; }
+    .refresh-btn:disabled { background: #f8fafc; color: #cbd5e1; cursor: not-allowed; }
+
+    .time-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .time-iso {
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: "SF Mono", "Fira Code", monospace;
+    }
+
+    .time-error {
+      font-size: 14px;
+      color: #ef4444;
+    }
   </style>
 </head>
 <body>
@@ -163,6 +219,22 @@
     </div>
 
     <div class="error-text" id="errorText">Could not reach the backend. Is it running on port 8000?</div>
+
+    <hr class="divider" />
+
+    <div class="time-section">
+      <div class="time-section-header">
+        <span class="time-section-title">Server Time</span>
+        <button class="refresh-btn" id="refreshTimeBtn" onclick="fetchServerTime()">Refresh</button>
+      </div>
+      <div id="timeDisplay">
+        <div class="time-value" id="timeFormatted">Loading…</div>
+        <div class="time-iso" id="timeISO"></div>
+      </div>
+      <div class="time-error" id="timeError" style="display:none;">
+        Could not fetch server time. Is the backend running on port 8000?
+      </div>
+    </div>
   </div>
 
   <script>
@@ -218,7 +290,33 @@
       if (e.key === "Enter") fetchGreeting();
     });
 
+    async function fetchServerTime() {
+      const btn = document.getElementById("refreshTimeBtn");
+      const formatted = document.getElementById("timeFormatted");
+      const iso = document.getElementById("timeISO");
+      const timeError = document.getElementById("timeError");
+
+      btn.disabled = true;
+      timeError.style.display = "none";
+      formatted.textContent = "Loading…";
+      iso.textContent = "";
+
+      try {
+        const res = await fetch(`${API_BASE}/api/time`, { signal: AbortSignal.timeout(5000) });
+        if (!res.ok) throw new Error("Non-OK response");
+        const data = await res.json();
+        formatted.textContent = data.formatted;
+        iso.textContent = data.time;
+      } catch {
+        formatted.textContent = "";
+        timeError.style.display = "block";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     checkHealth();
+    fetchServerTime();
   </script>
 </body>
 </html>
