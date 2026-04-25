@@ -307,8 +307,9 @@
         const data = await res.json();
         formatted.textContent = data.formatted;
         iso.textContent = data.time;
+        document.getElementById("timeDisplay").style.display = "block";
       } catch {
-        formatted.textContent = "";
+        document.getElementById("timeDisplay").style.display = "none";
         timeError.style.display = "block";
       } finally {
         btn.disabled = false;
