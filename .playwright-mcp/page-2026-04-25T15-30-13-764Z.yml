@@ -1,0 +1,18 @@
+- generic [ref=e2]:
+  - generic [ref=e4]: Backend online
+  - heading "Hello World" [level=1] [ref=e6]
+  - paragraph [ref=e7]: Enter your name and get a personalized greeting
+  - generic [ref=e8]:
+    - textbox "Your name (optional)" [ref=e9]: Pablo
+    - button "Greet Me" [ref=e10] [cursor=pointer]
+  - generic [ref=e19]:
+    - generic [ref=e20]: Hello, Pablo!
+    - generic [ref=e21]: "Received at: 2026-04-25T15:30:11Z"
+  - separator [ref=e11]
+  - generic [ref=e12]:
+    - generic [ref=e13]:
+      - generic [ref=e14]: Server Time
+      - button "Refresh" [ref=e15] [cursor=pointer]
+    - generic [ref=e16]:
+      - generic [ref=e17]: April 25, 2026 3:29 PM UTC
+      - generic [ref=e18]: 2026-04-25T15:29:58Z

@@ -1,0 +1,10 @@
+- generic [ref=e2]:
+  - generic [ref=e4]: Backend online
+  - heading "Hello World" [level=1] [ref=e6]
+  - paragraph [ref=e7]: Enter your name and get a personalized greeting
+  - generic [ref=e8]:
+    - textbox "Your name (optional)" [active] [ref=e9]: Pablo
+    - button "Greet Me" [ref=e10] [cursor=pointer]
+  - generic [ref=e11]:
+    - generic [ref=e12]: Hello, Pablo!
+    - generic [ref=e13]: "Received at: 2026-04-25T15:12:40Z"

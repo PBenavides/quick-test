@@ -1,0 +1,11 @@
+{"type": "session_start", "timestamp": "2026-04-25T15:01:53.587468+00:00", "session_id": "ai-builder-20260425-170153", "data": {"user_prompt": "Build the hello world app from docs/REQS.md"}}
+{"type": "session_start", "timestamp": "2026-04-25T15:02:49.303449+00:00", "session_id": "ai-builder-20260425-170249", "data": {"user_prompt": "Build the hello world app from docs/REQS.md"}}
+{"type": "sprint_start", "timestamp": "2026-04-25T15:03:23.985574+00:00", "session_id": "ai-builder-20260425-170249", "data": {"sprint_number": 1, "sprint_name": "Hello World Full Stack"}}
+{"type": "generation_complete", "timestamp": "2026-04-25T15:04:34.221464+00:00", "session_id": "ai-builder-20260425-170249", "data": {"sprint_number": 1, "session_id": "83731444-bb81-49a6-a3a7-0ac01146326c", "cost_usd": 0.0}}
+{"type": "sprint_end", "timestamp": "2026-04-25T15:14:17.725418+00:00", "session_id": "ai-builder-20260425-170249", "data": {"sprint_number": 1, "verdict": "pass", "score": 9.4}}
+{"type": "session_end", "timestamp": "2026-04-25T15:14:17.726768+00:00", "session_id": "ai-builder-20260425-170249", "data": {"status": "complete", "total_duration_s": 688.4}}
+{"type": "session_start", "timestamp": "2026-04-25T15:25:33.859649+00:00", "session_id": "ai-builder-20260425-172533", "data": {"user_prompt": "Add a /api/time endpoint that returns the current server time, and show it on the\n  frontend"}}
+{"type": "sprint_start", "timestamp": "2026-04-25T15:26:06.351416+00:00", "session_id": "ai-builder-20260425-172533", "data": {"sprint_number": 1, "sprint_name": "Server Time Feature"}}
+{"type": "generation_complete", "timestamp": "2026-04-25T15:26:59.831827+00:00", "session_id": "ai-builder-20260425-172533", "data": {"sprint_number": 1, "session_id": "3dac6bb1-7ebd-4620-a929-dd0f66778cd4", "cost_usd": 0.0}}
+{"type": "sprint_end", "timestamp": "2026-04-25T15:31:28.929863+00:00", "session_id": "ai-builder-20260425-172533", "data": {"sprint_number": 1, "verdict": "pass", "score": 9.8}}
+{"type": "session_end", "timestamp": "2026-04-25T15:31:28.931090+00:00", "session_id": "ai-builder-20260425-172533", "data": {"status": "complete", "total_duration_s": 355.1}}
